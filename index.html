@@ -165,12 +165,19 @@
       pointer-events: none;
     }
     .hero-ball {
-      position: absolute; right: 10%; bottom: 15%;
-      width: 220px; height: 220px;
+      position: absolute; right: 7%; top: 50%;
+      width: 340px; height: 340px; margin-top: -170px;
       border-radius: 50%;
-      opacity: .9;
-      filter: drop-shadow(0 10px 30px rgba(0,0,0,.35));
-      animation: float 6s ease-in-out infinite;
+      opacity: .8;
+      filter: blur(6px);
+      transform: rotate(-12deg);
+      pointer-events: none;
+    }
+    .hero-ball::after {
+      content: ''; position: absolute; inset: -30%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,140,0,.28) 0%, transparent 65%);
+      z-index: -1;
     }
     @keyframes float {
       0%, 100% { transform: translateY(0) rotate(0deg); }
@@ -735,7 +742,7 @@
       .logo-sub { display:none; }
       .logo-badge { width:48px; height:48px; }
       #hero { padding: 104px 0 56px; min-height: auto; }
-      .hero-ball { width:72px; height:72px; right:16px; top:92px; bottom:auto; opacity:.95; }
+      .hero-ball { width:110px; height:110px; right:-14px; top:84px; margin-top:0; opacity:.75; filter: blur(3px); }
       .hero-kicker { font-size:.72rem; letter-spacing:1.5px; padding-right:84px; }
       .hero-kicker::before { width:24px; }
       .hero-btns .btn { flex:1 1 140px; justify-content:center; padding:14px 18px; }
@@ -788,7 +795,7 @@
 <!-- ═══ HERO ═══ -->
 <section id="hero">
   <div class="hero-decor"></div>
-  <div class="hero-ball"><svg viewBox="0 0 200 200" width="100%" height="100%" aria-hidden="true"><defs><radialGradient id="hb" cx=".35" cy=".35" r=".75"><stop offset="0" stop-color="#FFA733"/><stop offset=".6" stop-color="#FF8C00"/><stop offset="1" stop-color="#c25000"/></radialGradient></defs><circle cx="100" cy="100" r="98" fill="url(#hb)"/><g fill="#9a4400" opacity=".75"><circle cx="60" cy="38" r="9"/><circle cx="100" cy="30" r="9"/><circle cx="140" cy="46" r="9"/><circle cx="38" cy="80" r="9"/><circle cx="82" cy="74" r="9"/><circle cx="124" cy="84" r="9"/><circle cx="162" cy="90" r="9"/><circle cx="56" cy="122" r="9"/><circle cx="100" cy="116" r="9"/><circle cx="142" cy="128" r="9"/><circle cx="80" cy="158" r="9"/><circle cx="122" cy="164" r="9"/></g></svg></div>
+  <div class="hero-ball"><svg viewBox="0 0 200 200" width="100%" height="100%" aria-hidden="true"><defs><radialGradient id="hb" cx=".35" cy=".35" r=".75"><stop offset="0" stop-color="#FFA733"/><stop offset=".6" stop-color="#FF8C00"/><stop offset="1" stop-color="#c25000"/></radialGradient></defs><circle cx="100" cy="100" r="98" fill="url(#hb)"/><g fill="#7a3600" opacity=".35"><circle cx="60" cy="38" r="9"/><circle cx="100" cy="30" r="9"/><circle cx="140" cy="46" r="9"/><circle cx="38" cy="80" r="9"/><circle cx="82" cy="74" r="9"/><circle cx="124" cy="84" r="9"/><circle cx="162" cy="90" r="9"/><circle cx="56" cy="122" r="9"/><circle cx="100" cy="116" r="9"/><circle cx="142" cy="128" r="9"/><circle cx="80" cy="158" r="9"/><circle cx="122" cy="164" r="9"/></g></svg></div>
   <div class="container hero-content">
     <div class="hero-kicker" data-i="hero.kick">Pickleball İzmir Spor Kulübü · İzmir</div>
     <h1 class="hero-title" data-i="hero.title">
