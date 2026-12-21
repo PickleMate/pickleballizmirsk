@@ -148,40 +148,19 @@
     /* ─── HERO ─── */
     #hero {
       min-height: 100vh;
-      background:
-        linear-gradient(160deg, rgba(0,32,64,.93) 0%, rgba(0,64,128,.9) 60%, rgba(0,80,153,.85) 100%),
-        url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='60' cy='60' r='58' fill='none' stroke='%2300BFFF' stroke-width='.4' stroke-dasharray='4 4' opacity='.15'/%3E%3Ccircle cx='60' cy='60' r='40' fill='none' stroke='%2300BFFF' stroke-width='.3' opacity='.1'/%3E%3C/svg%3E") center/120px;
+      background: linear-gradient(180deg, #134a78 0%, #0f3d66 55%, #0c2c4f 100%);
       display: flex; align-items: center;
       padding: 140px 0 80px;
       position: relative;
       overflow: hidden;
     }
 
-    .hero-decor {
-      position: absolute; right: -80px; top: 50%; transform: translateY(-50%);
-      width: 680px; height: 680px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(0,191,255,.12) 0%, transparent 70%);
+    .hero-art {
+      position: absolute; top: 72px; bottom: 0; right: 0; left: 52%;
+      background: url("src/assets/hero.jpg") 26% center / cover no-repeat;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 30%);
+              mask-image: linear-gradient(to right, transparent 0%, #000 30%);
       pointer-events: none;
-    }
-    .hero-ball {
-      position: absolute; right: 7%; top: 50%;
-      width: 340px; height: 340px; margin-top: -170px;
-      border-radius: 50%;
-      opacity: .8;
-      filter: blur(6px);
-      transform: rotate(-12deg);
-      pointer-events: none;
-    }
-    .hero-ball::after {
-      content: ''; position: absolute; inset: -30%;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255,140,0,.28) 0%, transparent 65%);
-      z-index: -1;
-    }
-    @keyframes float {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      50%       { transform: translateY(-20px) rotate(10deg); }
     }
 
     .hero-content { position: relative; z-index: 2; }
@@ -737,13 +716,16 @@
     .t-card-header.win { background: linear-gradient(135deg, var(--navy) 0%, #8a5a00 140%); }
     .club-facts { font-size:.8rem; color:rgba(255,255,255,.4); margin-top:12px; line-height:1.7; }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } html { scroll-behavior:auto; } .fade-up { opacity:1; transform:none; } }
+    .hero-desc { max-width: 440px !important; text-shadow: 0 1px 12px rgba(0,20,45,.6); }
+    @media (max-width: 1200px) {
+      .hero-art { left:0; opacity:.3; background-position: 62% center; -webkit-mask-image:none; mask-image:none; }
+    }
     @media (max-width: 640px) {
       .lang-switch { margin-left:auto; margin-right:12px; }
       .logo-sub { display:none; }
       .logo-badge { width:48px; height:48px; }
       #hero { padding: 104px 0 56px; min-height: auto; }
-      .hero-ball { width:110px; height:110px; right:-14px; top:84px; margin-top:0; opacity:.75; filter: blur(3px); }
-      .hero-kicker { font-size:.72rem; letter-spacing:1.5px; padding-right:84px; }
+      .hero-kicker { font-size:.72rem; letter-spacing:1.5px; }
       .hero-kicker::before { width:24px; }
       .hero-btns .btn { flex:1 1 140px; justify-content:center; padding:14px 18px; }
     }
@@ -794,8 +776,7 @@
 
 <!-- ═══ HERO ═══ -->
 <section id="hero">
-  <div class="hero-decor"></div>
-  <div class="hero-ball"><svg viewBox="0 0 200 200" width="100%" height="100%" aria-hidden="true"><defs><radialGradient id="hb" cx=".35" cy=".35" r=".75"><stop offset="0" stop-color="#FFA733"/><stop offset=".6" stop-color="#FF8C00"/><stop offset="1" stop-color="#c25000"/></radialGradient></defs><circle cx="100" cy="100" r="98" fill="url(#hb)"/><g fill="#7a3600" opacity=".35"><circle cx="60" cy="38" r="9"/><circle cx="100" cy="30" r="9"/><circle cx="140" cy="46" r="9"/><circle cx="38" cy="80" r="9"/><circle cx="82" cy="74" r="9"/><circle cx="124" cy="84" r="9"/><circle cx="162" cy="90" r="9"/><circle cx="56" cy="122" r="9"/><circle cx="100" cy="116" r="9"/><circle cx="142" cy="128" r="9"/><circle cx="80" cy="158" r="9"/><circle cx="122" cy="164" r="9"/></g></svg></div>
+  <div class="hero-art" aria-hidden="true"></div>
   <div class="container hero-content">
     <div class="hero-kicker" data-i="hero.kick">Pickleball İzmir Spor Kulübü · İzmir</div>
     <h1 class="hero-title" data-i="hero.title">
