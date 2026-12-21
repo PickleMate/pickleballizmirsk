@@ -140,6 +140,10 @@
 
     .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
     .hamburger span { display: block; width: 24px; height: 2px; background: #fff; border-radius: 2px; transition: .3s; }
+    .hamburger { min-width:44px; min-height:44px; justify-content:center; align-items:center; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
     /* ─── HERO ─── */
     #hero {
@@ -773,7 +777,7 @@
       <button type="button" id="btn-tr" aria-pressed="true">TR</button>
       <button type="button" id="btn-en" aria-pressed="false">EN</button>
     </div>
-    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <div class="hamburger" id="hamburger" role="button" tabindex="0" aria-label="Menü" aria-expanded="false" aria-controls="nav">
       <span></span><span></span><span></span>
     </div>
   </div>
@@ -1105,9 +1109,19 @@
 <!-- ═══ SCRIPTS ═══ -->
 <script>
 /* ── Hamburger ── */
-function toggleMenu() {
-  document.getElementById('nav').classList.toggle('open');
+const navEl = document.getElementById('nav');
+const burger = document.getElementById('hamburger');
+function setMenu(open) {
+  navEl.classList.toggle('open', open);
+  burger.classList.toggle('open', open);
+  burger.setAttribute('aria-expanded', open);
 }
+burger.addEventListener('click', e => { e.stopPropagation(); setMenu(!navEl.classList.contains('open')); });
+burger.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setMenu(!navEl.classList.contains('open')); } });
+navEl.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+document.addEventListener('click', e => { if (navEl.classList.contains('open') && !navEl.contains(e.target)) setMenu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+window.addEventListener('resize', () => { if (window.innerWidth > 640) setMenu(false); });
 
 /* ── Header scroll shadow ── */
 window.addEventListener('scroll', () => {
