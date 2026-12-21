@@ -296,6 +296,8 @@
       box-shadow: 0 0 30px rgba(255,140,0,.5);
       position: relative; z-index: 2;
     }
+    .about-photo { display:block; width:100%; height:auto; aspect-ratio: 818/601; object-fit: cover; border-radius: 4px; box-shadow: 0 12px 36px rgba(0,40,80,.18); }
+    .about-visual { overflow: visible !important; }
     .about-badge {
       position: absolute; bottom: -16px; right: -16px;
       background: var(--sky);
@@ -620,7 +622,8 @@
     /* ─── RESPONSIVE ─── */
     @media (max-width: 900px) {
       .about-grid { grid-template-columns: 1fr; }
-      .about-visual { display: none; }
+      .about-visual { margin: 8px 0 16px; }
+      .about-badge { right: 12px; bottom: -14px; }
       .contact-grid { grid-template-columns: 1fr; }
       .results-grid { grid-template-columns: 1fr; }
       .footer-grid { grid-template-columns: 1fr; }
@@ -836,13 +839,7 @@
         </div>
       </div>
       <div class="about-visual fade-up">
-        <div class="about-court">
-          <div class="court-lines">
-            <div class="court-center"></div>
-            <div class="court-net"></div>
-          </div>
-          <div class="court-ball"></div>
-        </div>
+        <img class="about-photo" src="src/assets/club-group.jpg" width="818" height="601" loading="lazy" alt="Pickleball İzmir Spor Kulübü üyeleri kortta toplu fotoğraf">
         <div class="about-badge">PİSK 2024 →</div>
       </div>
     </div>
