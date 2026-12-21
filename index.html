@@ -726,7 +726,16 @@
     .t-card-header.win { background: linear-gradient(135deg, var(--navy) 0%, #8a5a00 140%); }
     .club-facts { font-size:.8rem; color:rgba(255,255,255,.4); margin-top:12px; line-height:1.7; }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } html { scroll-behavior:auto; } .fade-up { opacity:1; transform:none; } }
-    @media (max-width: 640px) { .lang-switch { margin-left:auto; margin-right:12px; } }
+    @media (max-width: 640px) {
+      .lang-switch { margin-left:auto; margin-right:12px; }
+      .logo-sub { display:none; }
+      .logo-badge { width:48px; height:48px; }
+      #hero { padding: 104px 0 56px; min-height: auto; }
+      .hero-ball { width:72px; height:72px; right:16px; top:92px; bottom:auto; opacity:.95; }
+      .hero-kicker { font-size:.72rem; letter-spacing:1.5px; padding-right:84px; }
+      .hero-kicker::before { width:24px; }
+      .hero-btns .btn { flex:1 1 140px; justify-content:center; padding:14px 18px; }
+    }
 
     /* Mobilde Atatürk Sözünü Gizle (Alan darlığı için) */
     @media (max-width: 1100px) {
