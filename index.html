@@ -148,7 +148,7 @@
         linear-gradient(160deg, rgba(0,32,64,.93) 0%, rgba(0,64,128,.9) 60%, rgba(0,80,153,.85) 100%),
         url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='60' cy='60' r='58' fill='none' stroke='%2300BFFF' stroke-width='.4' stroke-dasharray='4 4' opacity='.15'/%3E%3Ccircle cx='60' cy='60' r='40' fill='none' stroke='%2300BFFF' stroke-width='.3' opacity='.1'/%3E%3C/svg%3E") center/120px;
       display: flex; align-items: center;
-      padding-top: 72px;
+      padding: 140px 0 80px;
       position: relative;
       overflow: hidden;
     }
@@ -164,8 +164,8 @@
       position: absolute; right: 10%; bottom: 15%;
       width: 220px; height: 220px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, var(--orange), #c25000);
-      opacity: .15;
+      opacity: .9;
+      filter: drop-shadow(0 10px 30px rgba(0,0,0,.35));
       animation: float 6s ease-in-out infinite;
     }
     @keyframes float {
@@ -774,7 +774,7 @@
 <!-- ═══ HERO ═══ -->
 <section id="hero">
   <div class="hero-decor"></div>
-  <div class="hero-ball"></div>
+  <div class="hero-ball"><svg viewBox="0 0 200 200" width="100%" height="100%" aria-hidden="true"><defs><radialGradient id="hb" cx=".35" cy=".35" r=".75"><stop offset="0" stop-color="#FFA733"/><stop offset=".6" stop-color="#FF8C00"/><stop offset="1" stop-color="#c25000"/></radialGradient></defs><circle cx="100" cy="100" r="98" fill="url(#hb)"/><g fill="#9a4400" opacity=".75"><circle cx="60" cy="38" r="9"/><circle cx="100" cy="30" r="9"/><circle cx="140" cy="46" r="9"/><circle cx="38" cy="80" r="9"/><circle cx="82" cy="74" r="9"/><circle cx="124" cy="84" r="9"/><circle cx="162" cy="90" r="9"/><circle cx="56" cy="122" r="9"/><circle cx="100" cy="116" r="9"/><circle cx="142" cy="128" r="9"/><circle cx="80" cy="158" r="9"/><circle cx="122" cy="164" r="9"/></g></svg></div>
   <div class="container hero-content">
     <div class="hero-kicker" data-i="hero.kick">Pickleball İzmir Spor Kulübü · İzmir</div>
     <h1 class="hero-title" data-i="hero.title">
