@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PİSK – Pickleball İzmir Spor Kulübü</title>
+  <meta name="claude:search" content="Website of a pickleball sports club in İzmir with a Turkish/English language switch. Visitors read about the club, its tournaments and achievements, see tournament results when a championship is running, and find contact details. Navy and sky-blue sports design with the club badge.">
+  <link rel="icon" href="src/assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── TOKENS ─── */
+    :root {
+      --navy:      #004080;
+      --navy-dark: #002850;
+      --navy-mid:  #005099;
+      --sky:       #00BFFF;
+      --sky-light: #33CFFF;
+      --orange:    #FF8C00;
+      --white:     #FFFFFF;
+      --off-white: #F4F7FB;
+      --gray:      #8899AA;
+      --text:      #0D2040;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: var(--off-white);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ─── UTILITIES ─── */
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 80px 0; }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--navy);
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+    .section-sub {
+      font-size: 1rem;
+      color: var(--gray);
+      margin-bottom: 48px;
+      font-style: italic;
+    }
+    .tag {
+      display: inline-block;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 2px;
+    }
+    .tag-sky    { background: var(--sky);    color: var(--navy-dark); }
+    .tag-orange { background: var(--orange); color: #fff; }
+    .tag-navy   { background: var(--navy);   color: #fff; }
+    .tag-gray   { background: #DDE6EF;       color: var(--navy); }
+
+    /* ─── HEADER ─── */
+    #header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+      background: rgba(0, 32, 64, .97);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--sky);
+      transition: box-shadow .3s;
+    }
+    #header.scrolled { box-shadow: 0 4px 32px rgba(0,0,0,.4); }
+
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 72px;
+    }
+
+    .logo-wrap {
+      display: flex; align-items: center; gap: 14px;
+      text-decoration: none;
+    }
+    .logo-badge {
+      width: 60px; height: 60px; border-radius: 50%;
+      background: transparent;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.05rem;
+      color: var(--navy-dark);
+      letter-spacing: 1px;
+      flex-shrink: 0;
+      border: 2px solid rgba(255,255,255,.15);
+      overflow: hidden;
+    }
+    .logo-badge img { width: 100%; height: 100%; object-fit: cover; }
+    .logo-text-wrap { display: flex; flex-direction: column; }
+    .logo-main {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.45rem;
+      color: var(--white);
+      letter-spacing: 3px;
+      line-height: 1;
+    }
+    .logo-main span { color: var(--sky); }
+    .logo-sub {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .68rem;
+      font-weight: 600;
+      color: rgba(255,255,255,.5);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    nav { display: flex; align-items: center; gap: 4px; }
+    nav a {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: .85rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.75);
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: 3px;
+      transition: color .2s, background .2s;
+    }
+    nav a:hover { color: var(--sky); background: rgba(0,191,255,.08); }
+    nav a.active { color: var(--sky); }
+    .nav-cta {
+      background: var(--sky) !important;
+      color: var(--navy-dark) !important;
+      margin-left: 8px;
+    }
+    .nav-cta:hover { background: var(--sky-light) !important; }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: #fff; border-radius: 2px; transition: .3s; }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(160deg, rgba(0,32,64,.93) 0%, rgba(0,80,153,.82) 55%, rgba(0,191,255,.18) 100%),
+        url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='60' cy='60' r='58' fill='none' stroke='%2300BFFF' stroke-width='.4' stroke-dasharray='4 4' opacity='.15'/%3E%3Ccircle cx='60' cy='60' r='40' fill='none' stroke='%2300BFFF' stroke-width='.3' opacity='.1'/%3E%3C/svg%3E") center/120px;
+      display: flex; align-items: center;
+      padding-top: 72px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-decor {
+      position: absolute; right: -80px; top: 50%; transform: translateY(-50%);
+      width: 680px; height: 680px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,191,255,.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-ball {
+      position: absolute; right: 10%; bottom: 15%;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, var(--orange), #c25000);
+      opacity: .15;
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50%       { transform: translateY(-20px) rotate(10deg); }
+    }
+
+    .hero-content { position: relative; z-index: 2; }
+    .hero-kicker {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .85rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--sky);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .hero-kicker::before {
+      content: ''; display: block;
+      width: 40px; height: 2px;
+      background: var(--sky);
+    }
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      color: var(--white);
+      line-height: .95;
+      letter-spacing: 3px;
+      margin-bottom: 24px;
+    }
+    .hero-title em { color: var(--sky); font-style: normal; display: block; }
+    .hero-desc {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,.7);
+      max-width: 520px;
+      line-height: 1.7;
+      margin-bottom: 40px;
+    }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 16px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: .95rem;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      text-decoration: none;
+      padding: 14px 32px; border-radius: 3px;
+      transition: transform .2s, box-shadow .2s;
+      cursor: pointer; border: none;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: var(--sky); color: var(--navy-dark);
+      box-shadow: 0 4px 20px rgba(0,191,255,.35);
+    }
+    .btn-primary:hover { box-shadow: 0 6px 28px rgba(0,191,255,.5); }
+    .btn-outline {
+      background: transparent; color: var(--white);
+      border: 2px solid rgba(255,255,255,.3);
+    }
+    .btn-outline:hover { border-color: var(--white); }
+    .btn-orange {
+      background: var(--orange); color: #fff;
+      box-shadow: 0 4px 20px rgba(255,140,0,.35);
+    }
+
+    .hero-stats {
+      display: flex; gap: 48px;
+      margin-top: 56px;
+      padding-top: 40px;
+      border-top: 1px solid rgba(255,255,255,.1);
+    }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.8rem; line-height: 1;
+      color: var(--sky); letter-spacing: 2px;
+    }
+    .stat-label {
+      font-size: .75rem; font-weight: 600;
+      color: rgba(255,255,255,.45);
+      letter-spacing: 1.5px; text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* ─── ANNOUNCEMENT BANNER ─── */
+    .announce-bar {
+      background: linear-gradient(90deg, var(--orange), #e06000, var(--orange));
+      background-size: 200%;
+      animation: shimmer 3s linear infinite;
+      padding: 12px 0;
+    }
+    @keyframes shimmer { 0%{background-position:0%} 100%{background-position:200%} }
+    .announce-bar .container {
+      display: flex; align-items: center; gap: 16px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: .9rem;
+      letter-spacing: 1px; color: #fff;
+    }
+    .announce-icon { font-size: 1.2rem; }
+
+    /* ─── ABOUT ─── */
+    #about { background: var(--white); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 64px;
+      align-items: center;
+    }
+    .about-visual {
+      position: relative; border-radius: 4px; overflow: hidden;
+    }
+    .about-court {
+      width: 100%; aspect-ratio: 4/3;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+      border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .court-lines {
+      position: absolute; inset: 20px;
+      border: 2px solid rgba(0,191,255,.4);
+    }
+    .court-center {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 2px; height: calc(100% - 40px);
+      background: rgba(0,191,255,.3);
+    }
+    .court-net {
+      position: absolute;
+      top: 50%; left: 20px; right: 20px;
+      height: 2px; background: rgba(255,255,255,.5);
+      transform: translateY(-50%);
+    }
+    .court-ball {
+      width: 60px; height: 60px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, var(--orange), #c25000);
+      box-shadow: 0 0 30px rgba(255,140,0,.5);
+      position: relative; z-index: 2;
+    }
+    .about-badge {
+      position: absolute; bottom: -16px; right: -16px;
+      background: var(--sky);
+      color: var(--navy-dark);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem; letter-spacing: 2px;
+      padding: 12px 20px; border-radius: 3px;
+      box-shadow: 0 8px 24px rgba(0,191,255,.3);
+    }
+
+    .about-text p {
+      font-size: 1rem; line-height: 1.75;
+      color: #445566;
+      margin-bottom: 20px;
+    }
+    .values-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+      margin-top: 32px;
+    }
+    .value-card {
+      background: var(--off-white);
+      border-left: 3px solid var(--sky);
+      padding: 16px 20px; border-radius: 2px;
+    }
+    .value-icon { font-size: 1.5rem; margin-bottom: 6px; }
+    .value-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: .9rem;
+      color: var(--navy); letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .value-desc { font-size: .82rem; color: var(--gray); margin-top: 3px; }
+
+    /* ─── TOURNAMENTS ─── */
+    #tournaments { background: var(--off-white); }
+    .tournament-cards {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .t-card {
+      background: var(--white);
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid #DDE6EF;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .t-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(0,64,128,.1); }
+    .t-card-header {
+      background: var(--navy);
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .t-card-header::after {
+      content: '🏆';
+      position: absolute; right: 20px; top: 50%;
+      transform: translateY(-50%);
+      font-size: 3rem; opacity: .15;
+    }
+    .t-card-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem; letter-spacing: 2px;
+      color: var(--white); line-height: 1.2;
+    }
+    .t-card-date {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .8rem; color: var(--sky);
+      font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; margin-top: 4px;
+    }
+    .t-card-body { padding: 20px 24px; }
+    .t-detail {
+      display: flex; align-items: center; gap: 10px;
+      font-size: .88rem; color: #556677;
+      padding: 8px 0;
+      border-bottom: 1px solid #EEF2F7;
+    }
+    .t-detail:last-child { border: none; }
+    .t-detail-icon { font-size: 1rem; width: 20px; text-align: center; }
+    .t-card-footer { padding: 0 24px 24px; }
+
+    /* ─── LIVE RESULTS ─── */
+    #results { background: var(--navy-dark); color: var(--white); }
+    #results .section-title { color: var(--white); }
+    #results .section-sub { color: rgba(255,255,255,.45); }
+
+    .results-meta {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 16px;
+      margin-bottom: 32px;
+      padding: 20px 24px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(0,191,255,.2);
+      border-radius: 4px;
+    }
+    .results-meta-left { display: flex; flex-direction: column; gap: 4px; }
+    .results-champ-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem; letter-spacing: 2px; color: var(--sky);
+    }
+    .results-update {
+      font-size: .78rem; color: rgba(255,255,255,.4);
+      font-style: italic;
+    }
+    .live-indicator {
+      display: flex; align-items: center; gap: 8px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .85rem; font-weight: 700;
+      letter-spacing: 1px; color: var(--orange);
+      text-transform: uppercase;
+    }
+    .live-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--orange);
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%,100% { box-shadow: 0 0 0 0 rgba(255,140,0,.7); }
+      50%      { box-shadow: 0 0 0 8px rgba(255,140,0,0); }
+    }
+
+    .category-tabs {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      margin-bottom: 32px;
+    }
+    .cat-tab {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: .82rem;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 8px 20px; border-radius: 2px;
+      cursor: pointer; border: 2px solid rgba(0,191,255,.25);
+      color: rgba(255,255,255,.5);
+      background: transparent;
+      transition: .2s;
+    }
+    .cat-tab:hover { border-color: var(--sky); color: var(--sky); }
+    .cat-tab.active { background: var(--sky); color: var(--navy-dark); border-color: var(--sky); }
+
+    .results-content { display: none; }
+    .results-content.active { display: block; }
+
+    .group-block { margin-bottom: 40px; }
+    .group-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800; font-size: 1rem;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: var(--sky); margin-bottom: 20px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .group-title::after {
+      content: ''; flex: 1; height: 1px;
+      background: rgba(0,191,255,.2);
+    }
+
+    .results-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+    /* standings table */
+    .standings-table { width: 100%; border-collapse: collapse; }
+    .standings-table th {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .72rem; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      color: rgba(255,255,255,.4);
+      padding: 8px 12px; text-align: left;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .standings-table td {
+      padding: 10px 12px;
+      font-size: .88rem;
+      border-bottom: 1px solid rgba(255,255,255,.05);
+    }
+    .standings-table tr:hover td { background: rgba(255,255,255,.03); }
+    .rank-1 td:first-child { color: var(--sky); font-weight: 700; }
+    .player-name { color: var(--white); font-weight: 500; }
+    .pts { color: var(--sky); font-weight: 700; font-family: 'Barlow Condensed', sans-serif; font-size: 1rem; }
+
+    /* match cards */
+    .matches-list { display: flex; flex-direction: column; gap: 10px; }
+    .match-card {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 3px;
+      padding: 14px 16px;
+      transition: border-color .2s;
+    }
+    .match-card:hover { border-color: rgba(0,191,255,.3); }
+    .match-card.live { border-color: var(--orange); }
+    .match-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .match-time {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .75rem; color: rgba(255,255,255,.4);
+      letter-spacing: 1px;
+    }
+    .match-court {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .72rem; color: var(--sky);
+      letter-spacing: 1px;
+    }
+    .match-players {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 8px;
+    }
+    .match-player {
+      flex: 1; font-size: .9rem; font-weight: 500;
+      color: var(--white);
+    }
+    .match-player.right { text-align: right; }
+    .match-vs {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem; color: var(--sky);
+      letter-spacing: 2px; flex-shrink: 0;
+    }
+    .match-score {
+      text-align: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem; letter-spacing: 2px;
+      color: var(--orange);
+    }
+
+    /* ─── CONTACT ─── */
+    #contact { background: var(--white); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+    .contact-info { display: flex; flex-direction: column; gap: 28px; }
+    .contact-item { display: flex; gap: 16px; }
+    .c-icon {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: rgba(0,191,255,.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; flex-shrink: 0;
+    }
+    .c-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .75rem; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--sky); margin-bottom: 4px;
+    }
+    .c-value { font-size: .95rem; color: var(--text); font-weight: 500; }
+    .c-sub { font-size: .82rem; color: var(--gray); margin-top: 2px; }
+
+    .contact-form { display: flex; flex-direction: column; gap: 16px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .8rem; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--navy);
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      padding: 12px 16px;
+      border: 2px solid #DDE6EF;
+      border-radius: 3px;
+      font-family: 'Barlow', sans-serif;
+      font-size: .9rem; color: var(--text);
+      background: var(--off-white);
+      outline: none;
+      transition: border-color .2s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus { border-color: var(--sky); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--navy-dark);
+      color: rgba(255,255,255,.55);
+      padding: 56px 0 32px;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr;
+      gap: 48px; margin-bottom: 48px;
+    }
+    .footer-brand .logo-main { font-size: 1.6rem; }
+    .footer-brand p {
+      font-size: .85rem; line-height: 1.7;
+      margin-top: 16px; color: rgba(255,255,255,.4);
+    }
+    .footer-col h4 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .8rem; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: var(--sky); margin-bottom: 16px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul a {
+      color: rgba(255,255,255,.45);
+      text-decoration: none; font-size: .88rem;
+      transition: color .2s;
+    }
+    .footer-col ul a:hover { color: var(--sky); }
+    .footer-bottom {
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,.08);
+      display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .footer-bottom p { font-size: .78rem; }
+    .footer-social { display: flex; gap: 12px; }
+    .social-btn {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(255,255,255,.08);
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none; color: rgba(255,255,255,.5);
+      font-size: .9rem;
+      transition: background .2s, color .2s;
+    }
+    .social-btn:hover { background: var(--sky); color: var(--navy-dark); }
+
+    /* ─── DIVIDER ACCENT ─── */
+    .section-divider {
+      height: 4px;
+      background: linear-gradient(90deg, var(--navy), var(--sky), var(--orange), transparent);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .about-visual { display: none; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .results-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      nav { display: none; }
+      nav.open {
+        display: flex; flex-direction: column;
+        position: absolute; top: 72px; left: 0; right: 0;
+        background: rgba(0,32,64,.98);
+        padding: 20px; gap: 4px;
+        border-top: 1px solid rgba(0,191,255,.2);
+      }
+      .hamburger { display: flex; }
+      .hero-stats { flex-wrap: wrap; gap: 28px; }
+      .form-row { grid-template-columns: 1fr; }
+      .values-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ─── PAGE ANIMATIONS ─── */
+    .fade-up { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+    .fade-up.visible { opacity: 1; transform: none; }
+    /* ─── YENİ EKLENTİLER (KORT VE ATATÜRK SÖZÜ) ─── */
+
+    /* Atatürk Sözü Stili */
+    .nav-quote {
+      margin-left: 20px;
+      padding-left: 16px;
+      border-left: 1px solid rgba(255,255,255,0.2);
+      font-family: 'Barlow', sans-serif;
+      font-size: 0.72rem;
+      line-height: 1.3;
+      color: rgba(255,255,255,0.6);
+      font-style: italic;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .nav-quote strong {
+      display: block;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--sky);
+      font-style: normal;
+      font-size: 0.65rem;
+      letter-spacing: 1px;
+      margin-top: 2px;
+    }
+
+    /* Mavi-Yeşil Saha Tasarımı */
+    .about-court {
+      width: 100%; 
+      aspect-ratio: 2 / 1;
+      background: #000;
+      border: 4px solid #000;
+      display: flex;
+      position: relative;
+      overflow: hidden;
+      border-radius: 4px;
+    }
+    .court-section { height: 100%; display: flex; flex-direction: column; }
+    .service-area { flex: 3; background: #346392; }
+    .kitchen-area { 
+      flex: 2; 
+      background: #468c62; 
+      border-left: 4px solid #000; 
+      border-right: 4px solid #000; 
+    }
+    .half { flex: 1; width: 100%; }
+    .half:first-child { border-bottom: 4px solid #000; }
+
+    /* Topun Korttaki Yeri */
+    .court-ball {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 45px; height: 45px;
+      background: radial-gradient(circle at 35% 35%, #FF8C00, #c25000);
+      border-radius: 50%;
+      z-index: 10;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    }
+
+    /* Dil seçici */
+    .lang-switch { display:flex; border:1.5px solid rgba(255,255,255,.3); border-radius:3px; overflow:hidden; margin-left:12px; flex-shrink:0; }
+    .lang-switch button { font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:.85rem; letter-spacing:1px; background:transparent; color:rgba(255,255,255,.75); border:none; padding:0 12px; min-height:40px; cursor:pointer; }
+    .lang-switch button[aria-pressed="true"] { background:var(--sky); color:var(--navy-dark); }
+    .lang-switch button:focus-visible, nav a:focus-visible, .btn:focus-visible { outline:3px solid var(--orange); outline-offset:2px; }
+    .header-right { display:flex; align-items:center; }
+    .no-champ { text-align:center; padding:48px 24px; border:1px dashed rgba(0,191,255,.3); border-radius:4px; color:rgba(255,255,255,.6); }
+    .no-champ strong { display:block; font-family:'Bebas Neue',sans-serif; font-size:1.6rem; letter-spacing:2px; color:var(--sky); margin-bottom:8px; }
+    .t-card-header.win { background: linear-gradient(135deg, var(--navy) 0%, #8a5a00 140%); }
+    .club-facts { font-size:.8rem; color:rgba(255,255,255,.4); margin-top:12px; line-height:1.7; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } html { scroll-behavior:auto; } .fade-up { opacity:1; transform:none; } }
+    @media (max-width: 640px) { .lang-switch { margin-left:auto; margin-right:12px; } }
+
+    /* Mobilde Atatürk Sözünü Gizle (Alan darlığı için) */
+    @media (max-width: 1100px) {
+      .nav-quote { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<header id="header">
+  <div class="container header-inner">
+    <a href="#hero" class="logo-wrap">
+      <div class="logo-badge">
+        <!-- Replace src with actual logo path: src/assets/logo.png -->
+        <img src="src/assets/logo.png" alt="PİSK Logo" onerror="this.style.display='none';this.parentElement.innerHTML='PİSK';" />
+      </div>
+      <div class="logo-text-wrap">
+        <div class="logo-main">Pİ<span>SK</span></div>
+        <div class="logo-sub">Pickleball İzmir Spor Kulübü</div>
+      </div>
+    </a>
+    <nav id="nav">
+      <a href="#about" data-i="nav.about">Hakkımızda</a>
+      <a href="#tournaments" data-i="nav.tour">Turnuvalar</a>
+      <a href="#results" data-i="nav.results">Sonuçlar</a>
+      <a href="#contact" data-i="nav.contact">İletişim</a>
+      <a href="https://www.instagram.com/pickleballizmir/" target="_blank" rel="noopener" class="nav-cta">Instagram</a>
+      <span class="nav-quote" data-i="quote">
+  “Ben sporcunun zeki, çevik <br>ve aynı zamanda ahlaklısını severim.”
+  <strong>M. Kemal Atatürk</strong>
+</span>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Dil / Language">
+      <button type="button" id="btn-tr" aria-pressed="true">TR</button>
+      <button type="button" id="btn-en" aria-pressed="false">EN</button>
+    </div>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</header>
+
+<!-- Duyuru bandı: devam eden bir şampiyona olduğunda buraya eklenebilir -->
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="hero-decor"></div>
+  <div class="hero-ball"></div>
+  <div class="container hero-content">
+    <div class="hero-kicker" data-i="hero.kick">Pickleball İzmir Spor Kulübü · Narlıdere / İzmir</div>
+    <h1 class="hero-title" data-i="hero.title">
+      İzmir'in<br>
+      <em>PICKLEBALL</em>
+      Merkezi
+    </h1>
+    <p class="hero-desc" data-i="hero.desc">
+      PİSK olarak amatör ve profesyonel pickleball tutkunlarını bir araya getiriyor, turnuvalar düzenliyor ve İzmir'de bu sporu yaygınlaştırıyoruz.
+    </p>
+    <div class="hero-btns">
+      <a href="#tournaments" class="btn btn-primary" data-i="hero.btn1">🏆 Turnuvalar</a>
+      <a href="#about" class="btn btn-outline" data-i="hero.btn2">Bizi Tanı</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">~50</div>
+        <div class="stat-label" data-i="st.members">Kayıtlı Üye</div>
+      </div>
+      <div>
+        <div class="stat-num">2.300+</div>
+        <div class="stat-label" data-i="st.ig">Instagram Takipçisi</div>
+      </div>
+      <div>
+        <div class="stat-num">3.</div>
+        <div class="stat-label" lang="en">Lisboa Open 2025</div>
+      </div>
+      <div>
+        <div class="stat-num">2024</div>
+        <div class="stat-label" data-i="st.founded">Kuruluş</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══ ABOUT ═══ -->
+<section id="about" class="section">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text fade-up">
+        <span class="tag tag-sky" style="margin-bottom:20px;" data-i="nav.about">Hakkımızda</span>
+        <h2 class="section-title" data-i="ab.title">İzmir'de Pickleball<br>Kültürü İnşa Ediyoruz</h2>
+        <p class="section-sub" data-i="ab.sub">2024'ten bu yana büyüyen bir topluluk</p>
+        <p data-i="ab.p1">
+          Pickleball İzmir Spor Kulübü (PİSK), 10 Eylül 2024'te Narlıdere'de, pickleball sporunu İzmir'de tanıtmak ve geliştirmek amacıyla kurulmuştur. Başlangıç seviyesinden elit oyunculara kadar her yaştan sporcuya açık kapılarımızla büyüyen bir topluluk oluşturduk.
+        </p>
+        <p data-i="ab.p2">
+          Yaklaşık 50 üyemiz arasında 1. kademe antrenörler ile uluslararası ve ulusal pickleball hakemleri bulunuyor. Düzenli antrenmanlar, turnuvalar ve ulusal ve uluslararası şampiyonalara katılım ile İzmir pickleball sahnesini şekillendiriyoruz. Kortlarımızda sadece spor yapmıyoruz; arkadaşlık, adalet ve gelişim kültürünü de yaşatıyoruz.
+        </p>
+        <div class="values-grid">
+          <div class="value-card">
+            <div class="value-icon">🎾</div>
+            <div class="value-title" data-i="val.edu">Eğitim</div>
+            <div class="value-desc" data-i="vd.edu">Bireysel ve grup antrenmanları</div>
+          </div>
+          <div class="value-card">
+            <div class="value-icon">🤝</div>
+            <div class="value-title" data-i="val.com">Topluluk</div>
+            <div class="value-desc" data-i="vd.com">Her yaş ve seviyeye hoş geldiniz</div>
+          </div>
+          <div class="value-card">
+            <div class="value-icon">🏆</div>
+            <div class="value-title" data-i="val.comp">Rekabet</div>
+            <div class="value-desc" data-i="vd.comp">Düzenli turnuvalar ve şampiyonalar</div>
+          </div>
+          <div class="value-card">
+            <div class="value-icon">📍</div>
+            <div class="value-title" data-i="val.izmir">İzmir Ruhu</div>
+            <div class="value-desc" data-i="vd.izmir">Şehrimizin sporunu şehrimizle büyütüyoruz</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-visual fade-up">
+        <div class="about-court">
+          <div class="court-lines">
+            <div class="court-center"></div>
+            <div class="court-net"></div>
+          </div>
+          <div class="court-ball"></div>
+        </div>
+        <div class="about-badge">PİSK 2024 →</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══ TOURNAMENTS ═══ -->
+<section id="tournaments" class="section">
+  <div class="container">
+    <span class="tag tag-navy" style="margin-bottom:16px;" data-i="tr.tag">Turnuva Bilgileri</span>
+    <h2 class="section-title" data-i="tr.title">Turnuvalar ve Başarılar</h2>
+    <p class="section-sub" data-i="tr.sub">Düzenlediğimiz ve katıldığımız şampiyonalar</p>
+
+    <div class="tournament-cards">
+      <div class="t-card fade-up">
+        <div class="t-card-header">
+          <div class="tag tag-gray" style="margin-bottom:10px;" data-i="t.done">Tamamlandı</div>
+          <div class="t-card-title" data-i="t1.title">İzmir Pickleball Şampiyonası 2026</div>
+          <div class="t-card-date" data-i="t1.date">11 – 12 Nisan 2026</div>
+        </div>
+        <div class="t-card-body">
+          <div class="t-detail"><span class="t-detail-icon">📍</span>Zübeyde Hanım Tenis Eğitim Merkezi<br>Karşıyaka - İzmir</div>
+          <div class="t-detail"><span class="t-detail-icon">🎯</span><span data-i="t1.cat">Çift Kadınlar · Çift Erkekler · Karışık Çiftler</span></div>
+        </div>
+      </div>
+
+      <div class="t-card fade-up">
+        <div class="t-card-header win" style="border-top:3px solid var(--orange);">
+          <div class="tag tag-orange" style="margin-bottom:10px;" data-i="t2.tag">🥉 3.lük</div>
+          <div class="t-card-title" lang="en">Pickleball Lisboa Open 2025</div>
+          <div class="t-card-date" data-i="t2.date">2. edisyon · Lizbon, Portekiz</div>
+        </div>
+        <div class="t-card-body">
+          <div class="t-detail"><span class="t-detail-icon">🌍</span><span data-i="t2.d1">Kulübümüzün ilk uluslararası derecesi</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══ LIVE RESULTS ═══ -->
+<section id="results" class="section">
+  <div class="container">
+    <span class="tag tag-orange" style="margin-bottom:16px;" data-i="rs.tag">Canlı Sonuçlar</span>
+    <h2 class="section-title" data-i="rs.title">Şampiyona Skorları</h2>
+    <p class="section-sub" data-i="rs.sub">Kulübümüzün düzenlediği şampiyonalarda maç sonuçları burada canlı olarak yayınlanır</p>
+
+    <div id="no-champ" class="no-champ"><strong data-i="nc.title">Şu anda devam eden bir şampiyona yok</strong><span data-i="nc.text">Bir sonraki turnuvamızda canlı skorlar bu bölümde yer alacak. Duyurular için Instagram hesabımızı takip edin.</span></div>
+
+    <div class="results-meta" id="results-meta" style="display:none;">
+      <div class="results-meta-left">
+        <div class="results-champ-name" id="champ-name">Yükleniyor...</div>
+        <div class="results-update" id="last-updated"></div>
+      </div>
+      <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
+        <div id="current-round" class="tag tag-sky">—</div>
+        <div class="live-indicator"><div class="live-dot"></div><span data-i="rs.live">Canlı</span></div>
+      </div>
+    </div>
+
+    <div class="category-tabs" id="category-tabs"></div>
+
+    <div id="results-panels"></div>
+
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact" class="section">
+  <div class="container">
+    <span class="tag tag-sky" style="margin-bottom:16px;" data-i="nav.contact">İletişim</span>
+    <h2 class="section-title" data-i="ct.title">Bize Ulaşın</h2>
+    <p class="section-sub" data-i="ct.sub">Sorularınız, üyelik, turnuva kayıtları ve iş birliği önerileri için</p>
+
+    <div class="contact-grid">
+      <div class="contact-info fade-up">
+        <div class="contact-item">
+          <div class="c-icon">📍</div>
+          <div>
+            <div class="c-label" data-i="ct.loc">Konum</div>
+            <div class="c-value">Narlıdere, İzmir, Türkiye</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="c-icon">📧</div>
+          <div>
+            <div class="c-label" data-i="ct.mail">E-posta</div>
+            <div class="c-value"><a href="mailto:pickleballizmirsk@gmail.com" style="color:inherit;">pickleballizmirsk@gmail.com</a></div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-info fade-up">
+        <div class="contact-item">
+          <div class="c-icon">📸</div>
+          <div>
+            <div class="c-label">Instagram</div>
+            <div class="c-value"><a href="https://www.instagram.com/pickleballizmir/" target="_blank" rel="noopener" style="color:inherit;">@pickleballizmir</a></div>
+            <div class="c-sub" data-i="ct.ig">Antrenman duyuruları, turnuva fotoğrafları ve haberler</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="c-icon">🏛️</div>
+          <div>
+            <div class="c-label" data-i="ct.reg">Kulüp Bilgileri</div>
+            <div class="c-value" data-i="ct.regv">GSB Kulüp Sicil No: 35-01-05289</div>
+            <div class="c-sub">Erasmus+ PIC: 866574430 · OID: E10414767</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-wrap" style="margin-bottom:0;">
+          <div class="logo-badge">
+            <img src="src/assets/logo.png" alt="PİSK Logo" onerror="this.style.display='none';this.parentElement.innerHTML='PİSK';" />
+          </div>
+          <div class="logo-text-wrap">
+            <div class="logo-main">Pİ<span style="color:var(--sky)">SK</span></div>
+            <div class="logo-sub" style="color:rgba(255,255,255,.3);">Pickleball İzmir Spor Kulübü</div>
+          </div>
+        </div>
+        <p data-i="ft.p">İzmir'in pickleball topluluğu. Korttan hayata taşınan dostluk, rekabet ve gelişim kültürü.</p>
+      </div>
+      <div class="footer-col">
+        <h4 data-i="ft.pages">Sayfalar</h4>
+        <ul>
+          <li><a href="#about" data-i="nav.about">Hakkımızda</a></li>
+          <li><a href="#tournaments" data-i="nav.tour">Turnuvalar</a></li>
+          <li><a href="#results" data-i="nav.results">Sonuçlar</a></li>
+          <li><a href="#contact" data-i="nav.contact">İletişim</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-i="ft.club">Kulüp</h4>
+        <ul>
+          <li><a href="#contact" data-i="ft.mem">Üyelik</a></li>
+          <li><a href="#contact" data-i="ft.train">Antrenman</a></li>
+          <li><a href="#tournaments" data-i="ft.cal">Turnuvalar</a></li>
+          <li><a href="#contact" data-i="ft.spon">Sponsorluk</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p data-i="ft.copy">© 2026 PİSK – Pickleball İzmir Spor Kulübü adına Gözde Ateş. Tüm hakları saklıdır.</p>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/pickleballizmir/" target="_blank" rel="noopener" class="social-btn" title="Instagram" aria-label="Instagram">📸</a>
+        <a href="mailto:pickleballizmirsk@gmail.com" class="social-btn" title="E-posta" aria-label="E-posta">📧</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══ SCRIPTS ═══ -->
+<script>
+/* ── Hamburger ── */
+function toggleMenu() {
+  document.getElementById('nav').classList.toggle('open');
+}
+
+/* ── Header scroll shadow ── */
+window.addEventListener('scroll', () => {
+  document.getElementById('header').classList.toggle('scrolled', window.scrollY > 40);
+});
+
+/* ── Fade-up observer ── */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: .15 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+/* ══════════════════════════════════════════
+   RESULTS MODULE — reads results.json
+   ══════════════════════════════════════════ */
+/* ══ DİL / LANGUAGE ══
+   Türkçe metinler HTML'de durur; İngilizceleri burada. Yeni metin eklerken
+   öğeye data-i="anahtar" verip buraya İngilizcesini ekleyin. */
+const EN = {
+  'nav.about':'About', 'nav.tour':'Tournaments', 'nav.results':'Results', 'nav.contact':'Contact',
+  'quote':'“I like athletes who are intelligent, agile <br>and, above all, of good character.”<strong>M. Kemal Atatürk</strong>',
+  'hero.kick':'Pickleball İzmir Sports Club · Narlıdere / İzmir',
+  'hero.title':'İzmir\'s<br><em>PICKLEBALL</em>Hub',
+  'hero.desc':'PİSK brings together amateur and competitive pickleball players, organises tournaments and grows the sport across İzmir.',
+  'hero.btn1':'🏆 Tournaments', 'hero.btn2':'About us',
+  'st.members':'Registered Members', 'st.ig':'Instagram Followers', 'st.founded':'Founded',
+  'ab.title':'Building a Pickleball<br>Culture in İzmir', 'ab.sub':'A growing community since 2024',
+  'ab.p1':'Pickleball İzmir Sports Club (PİSK) was founded on 10 September 2024 in Narlıdere to introduce and develop pickleball in İzmir. We have built a growing community that welcomes players of every age, from beginners to advanced competitors.',
+  'ab.p2':'Our roughly 50 members include level-1 certified coaches as well as international and national pickleball referees. Through regular training, tournaments and participation in national and international championships we are shaping İzmir\'s pickleball scene. On our courts we don\'t just play; we live a culture of friendship, fair play and growth.',
+  'val.edu':'Training', 'val.com':'Community', 'val.comp':'Competition', 'val.izmir':'İzmir Spirit',
+  'vd.edu':'Individual and group sessions', 'vd.com':'All ages and levels welcome', 'vd.comp':'Regular tournaments and championships', 'vd.izmir':'Growing our city\'s sport with our city',
+  'tr.tag':'Tournaments', 'tr.title':'Tournaments and Achievements', 'tr.sub':'Championships we have organised and taken part in',
+  't.done':'Completed', 't1.title':'İzmir Pickleball Championship 2026', 't1.date':'11 – 12 April 2026',
+  't1.cat':'Women\'s Doubles · Men\'s Doubles · Mixed Doubles',
+  't2.tag':'🥉 3rd place', 't2.date':'2nd edition · Lisbon, Portugal', 't2.d1':'The club\'s first international podium',
+  'rs.tag':'Live Results', 'rs.title':'Championship Scores', 'rs.sub':'Match results from championships organised by our club are published here live',
+  'rs.live':'Live', 'nc.title':'No championship is in progress right now',
+  'nc.text':'Live scores from our next tournament will appear in this section. Follow our Instagram account for announcements.',
+  'ct.title':'Get in Touch', 'ct.sub':'For questions, membership, tournament registration and partnership proposals',
+  'ct.loc':'Location', 'ct.mail':'E-mail', 'ct.ig':'Training announcements, tournament photos and news',
+  'ct.reg':'Club Details', 'ct.regv':'Ministry of Youth and Sports club registry no.: 35-01-05289',
+  'ft.p':'İzmir\'s pickleball community. Friendship, competition and growth, from the court into life.',
+  'ft.pages':'Pages', 'ft.club':'Club', 'ft.mem':'Membership', 'ft.train':'Training', 'ft.cal':'Tournaments', 'ft.spon':'Sponsorship',
+  'ft.copy':'© 2026 PİSK – Pickleball İzmir Sports Club, on behalf of Gözde Ateş. All rights reserved.'
+};
+let LANG = 'tr';
+function setLang(l) {
+  LANG = l;
+  document.documentElement.lang = l;
+  document.querySelectorAll('[data-i]').forEach(el => {
+    if (el.dataset.tr === undefined) el.dataset.tr = el.innerHTML;
+    const en = EN[el.dataset.i];
+    el.innerHTML = (l === 'en' && en) ? en : el.dataset.tr;
+  });
+  document.getElementById('btn-tr').setAttribute('aria-pressed', l === 'tr');
+  document.getElementById('btn-en').setAttribute('aria-pressed', l === 'en');
+  try { localStorage.setItem('pisk-lang', l); } catch {}
+  if (window._resultsData) renderResults(window._resultsData);
+}
+document.getElementById('btn-tr').addEventListener('click', () => setLang('tr'));
+document.getElementById('btn-en').addEventListener('click', () => setLang('en'));
+let savedLang = null; try { savedLang = localStorage.getItem('pisk-lang'); } catch {}
+setLang(savedLang === 'en' ? 'en' : 'tr');
+
+/* ══════════════════════════════════════════
+   RESULTS MODULE — reads src/data/results.json
+   "active": true olduğunda skorlar görünür; false iken
+   "Şu anda devam eden bir şampiyona yok" mesajı çıkar.
+   ══════════════════════════════════════════ */
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T = (tr, en) => LANG === 'en' ? en : tr;
+const STATUS_EN = { 'Bekliyor':'Scheduled', 'Devam Ediyor':'In progress', 'Tamamlandı':'Completed' };
+
+async function loadResults() {
+  let data = null;
+  try {
+    const r = await fetch('src/data/results.json', { cache: 'no-store' });
+    if (r.ok) data = await r.json();
+  } catch {}
+  if (!data || data.active !== true) return; // devam eden şampiyona yok
+  window._resultsData = data;
+  renderResults(data);
+}
+
+function renderResults(data) {
+  document.getElementById('no-champ').style.display = 'none';
+  document.getElementById('results-meta').style.display = '';
+  document.getElementById('champ-name').textContent = data.championship || '';
+  document.getElementById('current-round').textContent = data.currentRound || '—';
+  const d = new Date(data.lastUpdated);
+  document.getElementById('last-updated').textContent = isNaN(d) ? '' :
+    T('Son güncelleme: ', 'Last updated: ') + d.toLocaleString(LANG === 'en' ? 'en-GB' : 'tr-TR', { dateStyle: 'medium', timeStyle: 'short' });
+
+  const tabsEl = document.getElementById('category-tabs');
+  const panelsEl = document.getElementById('results-panels');
+  const activeIdx = Math.max(0, [...tabsEl.children].findIndex(t => t.classList.contains('active')));
+  tabsEl.innerHTML = ''; panelsEl.innerHTML = '';
+  const lbl = t => `<div style="font-family:'Barlow Condensed',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--sky);margin-bottom:12px;">${t}</div>`;
+
+  (data.categories || []).forEach((cat, ci) => {
+    const tab = document.createElement('button');
+    tab.type = 'button';
+    tab.className = 'cat-tab' + (ci === activeIdx ? ' active' : '');
+    tab.textContent = cat.name;
+    tab.onclick = () => {
+      document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.results-content').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('cat-' + ci).classList.add('active');
+    };
+    tabsEl.appendChild(tab);
+
+    const panel = document.createElement('div');
+    panel.className = 'results-content' + (ci === activeIdx ? ' active' : '');
+    panel.id = 'cat-' + ci;
+    panel.innerHTML = (cat.groups || []).map(g => `
+      <div class="group-block">
+        <div class="group-title">${esc(g.name)}</div>
+        <div class="results-grid">
+          <div>${lbl(T('Puan Durumu', 'Standings'))}
+            <table class="standings-table">
+              <thead><tr><th>#</th><th>${T('Oyuncu', 'Player')}</th><th>${T('O', 'P')}</th><th>${T('G', 'W')}</th><th>${T('M', 'L')}</th><th>${T('P', 'Pts')}</th></tr></thead>
+              <tbody>${(g.standings || []).map(s => `<tr class="${s.rank === 1 ? 'rank-1' : ''}"><td>${esc(s.rank)}</td><td class="player-name">${esc(s.player)}</td><td>${esc(s.played)}</td><td>${esc(s.won)}</td><td>${esc(s.lost)}</td><td class="pts">${esc(s.points)}</td></tr>`).join('')}</tbody>
+            </table>
+          </div>
+          <div>${lbl(T('Maçlar', 'Matches'))}
+            <div class="matches-list">${(g.matches || []).map(m => {
+              const live = m.status === 'Devam Ediyor', done = m.status === 'Tamamlandı';
+              const cls = live ? 'tag-orange' : done ? 'tag-sky' : 'tag-gray';
+              const st = LANG === 'en' ? (STATUS_EN[m.status] || m.status) : m.status;
+              return `<div class="match-card${live ? ' live' : ''}">
+                <div class="match-header"><span class="match-time">${esc(m.time)} &nbsp;|&nbsp; <span class="match-court">${esc(m.court)}</span></span><span class="tag ${cls}">${esc(st)}</span></div>
+                <div class="match-players"><div class="match-player">${esc(m.player1)}</div><div class="match-vs">VS</div><div class="match-player right">${esc(m.player2)}</div></div>
+                ${live || done ? `<div class="match-score">${esc(m.score)}</div>` : ''}
+              </div>`;
+            }).join('')}</div>
+          </div>
+        </div>
+      </div>`).join('');
+    panelsEl.appendChild(panel);
+  });
+}
+
+loadResults();
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "active": false,
+  "championship": "İzmir Pickleball Şampiyonası 2027",
+  "currentRound": "Grup Aşaması",
+  "lastUpdated": "2027-04-10T10:00:00",
+  "categories": [
+    {
+      "name": "Çift Erkekler",
+      "groups": [
+        {
+          "name": "A Grubu",
+          "standings": [
+            { "rank": 1, "player": "Takım 1", "played": 0, "won": 0, "lost": 0, "points": 0 },
+            { "rank": 2, "player": "Takım 2", "played": 0, "won": 0, "lost": 0, "points": 0 }
+          ],
+          "matches": [
+            { "id": "CE-A-001", "time": "10:00", "court": "Kort 1", "player1": "Takım 1", "player2": "Takım 2", "score": "", "status": "Bekliyor" }
+          ]
+        }
+      ]
+    }
+  ]
+}
