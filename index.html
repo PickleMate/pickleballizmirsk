@@ -539,6 +539,8 @@
     }
     .c-value { font-size: .95rem; color: var(--text); font-weight: 500; }
     .c-sub { font-size: .82rem; color: var(--gray); margin-top: 2px; }
+    .contact-person .c-value { font-size: 1.35rem; font-weight: 700; color: var(--navy); }
+    .contact-person .c-sub { font-size: .95rem; font-weight: 500; color: var(--text); margin-top: 4px; line-height: 1.5; }
 
     .contact-form { display: flex; flex-direction: column; gap: 16px; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -1012,6 +1014,13 @@
 
     <div class="contact-grid">
       <div class="contact-info fade-up">
+        <div class="contact-item contact-person">
+          <div>
+            <div class="c-label" data-i="ct.proj">İletişim Kişisi</div>
+            <div class="c-value">Gözde Ateş</div>
+            <div class="c-sub" data-i="ct.projr">Yönetim Kurulu Üyesi · Antrenör · Uluslararası Projeler Koordinatörü</div>
+          </div>
+        </div>
         <div class="contact-item">
           <div>
             <div class="c-label" data-i="ct.loc">Konum</div>
@@ -1031,13 +1040,6 @@
             <div class="c-label">Instagram</div>
             <div class="c-value"><a href="https://www.instagram.com/pickleballizmir/" target="_blank" rel="noopener" style="color:inherit;">@pickleballizmir</a></div>
             <div class="c-sub" data-i="ct.ig">Antrenman duyuruları, turnuva fotoğrafları ve haberler</div>
-          </div>
-        </div>
-        <div class="contact-item">
-          <div>
-            <div class="c-label" data-i="ct.proj">Uluslararası projeler ve iletişim</div>
-            <div class="c-value">Gözde Ateş</div>
-            <div class="c-sub" data-i="ct.projr">Yönetim Kurulu Üyesi · Antrenör · Uluslararası Projeler Koordinatörü</div>
           </div>
         </div>
       </div>
@@ -1157,7 +1159,7 @@ const EN = {
   'rs.live':'Live', 'nc.title':'No championship is in progress right now',
   'nc.text':'Live scores from our next tournament will appear in this section. Follow our Instagram account for announcements.',
   'ct.title':'Get in Touch', 'ct.sub':'For questions, membership, tournament registration and partnership proposals',
-  'ct.proj':'International projects & contact', 'ct.projr':'Board Member · Coach · International Projects Coordinator',
+  'ct.proj':'Contact Person', 'ct.projr':'Board Member · Coach · International Projects Coordinator',
   'ct.loc':'Location', 'ct.mail':'E-mail', 'ct.ig':'Training announcements, tournament photos and news',
   'ft.p':'İzmir\'s pickleball community. Friendship, competition and growth, from the court into life.',
   'ft.pages':'Pages', 'ft.club':'Club', 'ft.mem':'Membership', 'ft.train':'Training', 'ft.cal':'Tournaments', 'ft.spon':'Sponsorship',
