@@ -523,6 +523,7 @@
     /* ─── CONTACT ─── */
     #contact { background: var(--white); }
     .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+    .contact-2x2 { row-gap: 28px; column-gap: 64px; align-items: start; }
     .contact-info { display: flex; flex-direction: column; gap: 28px; }
     .contact-item { display: flex; gap: 16px; }
     .c-icon {
@@ -625,6 +626,8 @@
       .about-visual { margin: 8px 0 16px; }
       .about-badge { right: 12px; bottom: -14px; }
       .contact-grid { grid-template-columns: 1fr; }
+      .contact-2x2 { row-gap: 28px; }
+      .c-loc{order:1}.c-mail{order:2}.c-ig{order:3}.c-person{order:4}
       .results-grid { grid-template-columns: 1fr; }
       .footer-grid { grid-template-columns: 1fr; }
     }
@@ -1010,37 +1013,33 @@
     <h2 class="section-title" data-i="ct.title">Bize Ulaşın</h2>
     <p class="section-sub" data-i="ct.sub">Sorularınız, üyelik, turnuva kayıtları ve iş birliği önerileri için</p>
 
-    <div class="contact-grid">
-      <div class="contact-info fade-up">
-        <div class="contact-item">
+    <div class="contact-grid contact-2x2 fade-up">
+        <div class="contact-item c-loc">
           <div>
             <div class="c-label" data-i="ct.loc">Konum</div>
             <div class="c-value">İzmir, Türkiye</div>
           </div>
         </div>
-        <div class="contact-item">
-          <div>
-            <div class="c-label" data-i="ct.mail">E-posta</div>
-            <div class="c-value"><a href="mailto:pickleballizmirsk@gmail.com" style="color:inherit;">pickleballizmirsk@gmail.com</a></div>
-          </div>
-        </div>
-      </div>
-      <div class="contact-info fade-up">
-        <div class="contact-item">
+        <div class="contact-item c-ig">
           <div>
             <div class="c-label">Instagram</div>
             <div class="c-value"><a href="https://www.instagram.com/pickleballizmir/" target="_blank" rel="noopener" style="color:inherit;">@pickleballizmir</a></div>
             <div class="c-sub" data-i="ct.ig">Antrenman duyuruları, turnuva fotoğrafları ve haberler</div>
           </div>
         </div>
-        <div class="contact-item">
+        <div class="contact-item c-mail">
+          <div>
+            <div class="c-label" data-i="ct.mail">E-posta</div>
+            <div class="c-value"><a href="mailto:pickleballizmirsk@gmail.com" style="color:inherit;">pickleballizmirsk@gmail.com</a></div>
+          </div>
+        </div>
+        <div class="contact-item c-person">
           <div>
             <div class="c-label" data-i="ct.proj">İletişim Kişisi</div>
             <div class="c-value">Gözde Ateş</div>
             <div class="c-sub" data-i="ct.projr">Yönetim Kurulu Üyesi · Antrenör · Uluslararası Projeler Koordinatörü</div>
           </div>
         </div>
-      </div>
     </div>
   </div>
 </section>
