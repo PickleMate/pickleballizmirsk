@@ -672,6 +672,11 @@
     }
 
     /* ─── PAGE ANIMATIONS ─── */
+    .faq-grid { display:grid; grid-template-columns:1fr 1fr; column-gap:64px; margin-top:36px; }
+    .faq-item { padding:20px 0; border-top:1px solid #DDE6EF; }
+    .faq-q { font-family:'Barlow',sans-serif; font-size:17px; font-weight:700; color:var(--navy); margin:0 0 6px; }
+    .faq-a { font-size:15px; line-height:1.6; color:#4A5A6A; margin:0; }
+    @media (max-width:900px) { .faq-grid { grid-template-columns:1fr; } }
     .fade-up { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
     .fade-up.visible { opacity: 1; transform: none; }
     /* ─── YENİ EKLENTİLER (KORT VE ATATÜRK SÖZÜ) ─── */
@@ -766,6 +771,9 @@
       .nav-quote { display: none; }
     }
   </style>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Pickleball nedir?", "acceptedAnswer": {"@type": "Answer", "text": "Tenis, badminton ve masa tenisinin karışımı bir raket sporudur. Badminton kortu büyüklüğünde bir alanda, delikli plastik topla oynanır."}}, {"@type": "Question", "name": "Pickleball İzmir'de nerede oynanır?", "acceptedAnswer": {"@type": "Answer", "text": "Pickleball İzmir Spor Kulübü, İzmir'de farklı salonlarda ve açık kortlarda oynuyor. Güncel yer ve saatler için Instagram'dan bize yazın."}}, {"@type": "Question", "name": "Yeni başlayanlar katılabilir mi?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. Kuralları kolaydır, daha önce raket sporu yapmış olmanız gerekmez."}}, {"@type": "Question", "name": "Kaç yaşında başlanır?", "acceptedAnswer": {"@type": "Answer", "text": "Çocuklar, yetişkinler ve ileri yaştakiler aynı kortta birlikte oynayabilir."}}, {"@type": "Question", "name": "Raketim yoksa ne yapmalıyım?", "acceptedAnswer": {"@type": "Answer", "text": "İlk denemeniz için raket ve top veriyoruz."}}, {"@type": "Question", "name": "Kulübe nasıl katılırım?", "acceptedAnswer": {"@type": "Answer", "text": "Instagram'dan @pickleballizmir hesabına ya da e-posta ile yazmanız yeterli. Kontenjanımız sınırlı olduğu için lütfen önceden yazın."}}]}
+  </script>
 </head>
 <body>
 
@@ -1043,6 +1051,42 @@
 
 <div class="section-divider"></div>
 
+<!-- ═══ FAQ ═══ -->
+<section id="sss" class="section">
+  <div class="container">
+    <span class="tag tag-sky" style="margin-bottom:16px;" data-i="faq.tag">SSS</span>
+    <h2 class="section-title" data-i="faq.title">Sık Sorulan Sorular</h2>
+    <div class="faq-grid fade-up">
+      <div class="faq-item">
+        <h3 class="faq-q" data-i="faq.q1">Pickleball nedir?</h3>
+        <p class="faq-a" data-i="faq.a1">Tenis, badminton ve masa tenisinin karışımı bir raket sporudur. Badminton kortu büyüklüğünde bir alanda, delikli plastik topla oynanır.</p>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-q" data-i="faq.q2">Pickleball İzmir'de nerede oynanır?</h3>
+        <p class="faq-a" data-i="faq.a2">Pickleball İzmir Spor Kulübü, İzmir'de farklı salonlarda ve açık kortlarda oynuyor. Güncel yer ve saatler için Instagram'dan bize yazın.</p>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-q" data-i="faq.q3">Yeni başlayanlar katılabilir mi?</h3>
+        <p class="faq-a" data-i="faq.a3">Evet. Kuralları kolaydır, daha önce raket sporu yapmış olmanız gerekmez.</p>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-q" data-i="faq.q4">Kaç yaşında başlanır?</h3>
+        <p class="faq-a" data-i="faq.a4">Çocuklar, yetişkinler ve ileri yaştakiler aynı kortta birlikte oynayabilir.</p>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-q" data-i="faq.q5">Raketim yoksa ne yapmalıyım?</h3>
+        <p class="faq-a" data-i="faq.a5">İlk denemeniz için raket ve top veriyoruz.</p>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-q" data-i="faq.q6">Kulübe nasıl katılırım?</h3>
+        <p class="faq-a" data-i="faq.a6">Instagram'dan @pickleballizmir hesabına ya da e-posta ile yazmanız yeterli. Kontenjanımız sınırlı olduğu için lütfen önceden yazın.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
 <!-- ═══ CONTACT ═══ -->
 <section id="contact" class="section">
   <div class="container">
@@ -1189,6 +1233,7 @@ const EN = {
   't9.title':'European Pickleball Team Championship 2025', 't9.date':'19 – 21 September 2025 · Rome, Italy',
   't9.d1':'Hosted by the European Pickleball Federation (EPF)', 't9.d2':'We competed in the Open category with 3 players',
   't10.title':'Pickleball İzmir Challenge League', 't10.date':'7 December 2025 – 18 March 2026', 't10.org':'Organised by PİSK',
+  'faq.tag':"FAQ", 'faq.title':"Frequently Asked Questions", 'faq.q1':"What is pickleball?", 'faq.a1':"A racket sport that combines elements of tennis, badminton and table tennis. It is played on a court the size of a badminton court with a plastic ball with holes.", 'faq.q2':"Where can I play pickleball in İzmir?", 'faq.a2':"Pickleball İzmir Sports Club plays at different indoor venues and outdoor courts in İzmir. Message us on Instagram for current places and times.", 'faq.q3':"Can beginners join?", 'faq.a3':"Yes. The rules are easy to learn, and you don't need any racket sport experience.", 'faq.q4':"What age can you start?", 'faq.a4':"Children, adults and older players can all play together on the same court.", 'faq.q5':"What if I don't have a paddle?", 'faq.a5':"We lend you a paddle and ball for your first try.", 'faq.q6':"How do I join the club?", 'faq.a6':"Just message @pickleballizmir on Instagram or send us an e-mail. Places are limited, so please get in touch in advance.",
   't2.tag':'3rd place', 't2.date':'Lisbon, Portugal', 't2.d1':'The club\'s first international podium',
   'rs.tag':'Live Results', 'rs.title':'Championship Scores', 'rs.sub':'Match results from championships organised by our club are published here live',
   'rs.live':'Live', 'nc.title':'No championship is in progress right now',
